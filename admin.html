@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | MARAL</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: { 900: '#0f172a', 800: '#1e293b' },
+                        rose: { 500: '#e11d48', 600: '#be123c' },
+                        sky: { 400: '#38bdf8', 500: '#0ea5e9' }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-900 text-slate-50 min-h-screen flex">
+
+    <!-- Sidebar Administrador -->
+    <aside class="w-64 glass border-r border-slate-700/50 flex-shrink-0 flex flex-col h-screen sticky top-0">
+        <!-- Logo -->
+        <div class="h-20 flex items-center px-6 border-b border-slate-700/50">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='index.html'">
+                <img src="img/logo.jpg" alt="MARAL Logo" class="w-8 h-8 rounded-md">
+                <div>
+                    <span
+                        class="text-lg font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">MARAL</span>
+                    <span class="block text-[8px] text-sky-400 font-semibold tracking-widest uppercase -mt-1">Admin
+                        Panel</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú -->
+        <nav class="flex-grow p-4 space-y-2">
+            <a href="#" data-target="admin-resumen"
+                class="admin-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sky-400 bg-sky-500/10 font-medium transition-colors">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Resumen
+            </a>
+            <a href="#" data-target="admin-productos"
+                class="admin-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">
+                <i data-lucide="package" class="w-5 h-5"></i> Productos
+            </a>
+            <a href="#" data-target="admin-publicaciones"
+                class="admin-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">
+                <i data-lucide="newspaper" class="w-5 h-5"></i> Publicaciones
+            </a>
+            <a href="index.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl text-rose-400 hover:bg-rose-500/10 transition-colors mt-8">
+                <i data-lucide="external-link" class="w-5 h-5"></i> Volver a la Tienda
+            </a>
+        </nav>
+
+        <!-- Usuario -->
+        <div class="p-4 border-t border-slate-700/50 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center">
+                <i data-lucide="user" class="text-slate-400 w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-sm font-bold">Administrador</p>
+                <p class="text-xs text-green-400 flex items-center gap-1"><span
+                        class="w-2 h-2 rounded-full bg-green-400"></span> En línea</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow p-8 overflow-y-auto">
+
+        <!-- ================= RESUMEN ================= -->
+        <section id="admin-resumen" class="admin-section active">
+            <h1 class="text-3xl font-bold mb-8">Panel de <span class="text-sky-400">Control</span></h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="glass-panel p-6 rounded-3xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/20 flex items-center justify-center text-sky-400">
+                            <i data-lucide="package" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-green-400 bg-green-400/10 px-2 py-1 rounded-md">+12%</span>
+                    </div>
+                    <div class="text-3xl font-extrabold mb-1">248</div>
+                    <div class="text-sm text-slate-400 font-medium">Productos Activos</div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-3xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-rose-500/20 flex items-center justify-center text-rose-500">
+                            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-green-400 bg-green-400/10 px-2 py-1 rounded-md">+5%</span>
+                    </div>
+                    <div class="text-3xl font-extrabold mb-1">15</div>
+                    <div class="text-sm text-slate-400 font-medium">Pedidos Pendientes</div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-3xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400">
+                            <i data-lucide="newspaper" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400 bg-slate-800 px-2 py-1 rounded-md">Estable</span>
+                    </div>
+                    <div class="text-3xl font-extrabold mb-1">42</div>
+                    <div class="text-sm text-slate-400 font-medium">Publicaciones (Blog/Redes)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PRODUCTOS ================= -->
+        <section id="admin-productos" class="admin-section hidden">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">Gestión de <span class="text-sky-400">Productos</span></h1>
+                    <p class="text-slate-400">Añade o edita el inventario de la tienda.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Formulario Producto -->
+                <div class="lg:col-span-1 border-r border-slate-700/50 pr-8">
+                    <div class="glass-panel p-6 rounded-3xl sticky top-8">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                            <i data-lucide="plus-circle" class="text-sky-400"></i> Nuevo Producto
+                        </h3>
+                        <form id="form-producto" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1">Nombre del Producto</label>
+                                <input type="text" id="prod-nombre" required
+                                    class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-sky-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1">Categoría</label>
+                                <select id="prod-cat" required
+                                    class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-sky-500 appearance-none">
+                                    <option value="Pantallas">Pantallas</option>
+                                    <option value="Baterías">Baterías</option>
+                                    <option value="Cargadores">Cargadores</option>
+                                    <option value="Cases">Cases</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1">Precio (COP)</label>
+                                <input type="number" id="prod-precio" required
+                                    class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-sky-500">
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-sky-500 hover:bg-sky-400 text-white font-bold py-3 rounded-xl mt-4 transition-colors">
+                                Guardar Producto
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lista de Productos (Simulada) -->
+                <div class="lg:col-span-2">
+                    <div class="glass-panel rounded-3xl overflow-hidden">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-800/50 border-b border-slate-700/50">
+                                    <th class="p-4 font-semibold text-slate-300">Producto</th>
+                                    <th class="p-4 font-semibold text-slate-300">Categoría</th>
+                                    <th class="p-4 font-semibold text-slate-300">Precio</th>
+                                    <th class="p-4 font-semibold text-slate-300 text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-productos-admin">
+                                <!-- Llenado por JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PUBLICACIONES (BLOG/REDES) ================= -->
+        <section id="admin-publicaciones" class="admin-section hidden">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">Crear <span class="text-rose-500">Publicación</span></h1>
+                    <p class="text-slate-400">Publica en el Blog, Facebook e Instagram de MARAL.</p>
+                </div>
+            </div>
+
+            <div class="glass-panel p-8 rounded-3xl max-w-3xl">
+                <form id="form-publicacion" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-2">Título de la Publicación</label>
+                        <input type="text" id="pub-titulo" required
+                            placeholder="Ej: Nueva llegada de pantallas originales OLED..."
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-rose-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-2">Contenido / Descripción</label>
+                        <textarea id="pub-contenido" required rows="5"
+                            placeholder="Escribe el contenido de tu publicación aquí..."
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-rose-500"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-2">Imagen URL (Opcional)</label>
+                        <input type="url" id="pub-img" placeholder="https://..."
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-rose-500">
+                    </div>
+
+                    <!-- Botones Sociales (Demo Funcional) -->
+                    <div class="p-5 border border-slate-700 rounded-2xl bg-slate-800/30">
+                        <h4 class="font-bold mb-4 flex items-center gap-2">
+                            <i data-lucide="share-2" class="w-5 h-5 text-slate-300"></i> Opciones de Difusión
+                        </h4>
+
+                        <div class="flex flex-col sm:flex-row gap-6">
+                            <!-- Toggle Blog -->
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="check-blog" checked
+                                    class="w-5 h-5 rounded border-slate-600 bg-slate-800 text-sky-500 focus:ring-sky-500 focus:ring-offset-slate-900">
+                                <span class="text-slate-300 flex items-center gap-2"><i data-lucide="layout"
+                                        class="w-4 h-4"></i> Publicar en Blog Tienda</span>
+                            </label>
+
+                            <!-- Toggle Facebook -->
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="check-fb"
+                                    class="w-5 h-5 rounded border-slate-600 bg-slate-800 text-blue-500 focus:ring-blue-500 focus:ring-offset-slate-900">
+                                <span class="text-slate-300 flex items-center gap-2"><i data-lucide="facebook"
+                                        class="w-4 h-4 text-blue-500"></i> Facebook Meta</span>
+                            </label>
+
+                            <!-- Toggle Instagram -->
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="check-ig"
+                                    class="w-5 h-5 rounded border-slate-600 bg-slate-800 text-pink-500 focus:ring-pink-500 focus:ring-offset-slate-900">
+                                <span class="text-slate-300 flex items-center gap-2"><i data-lucide="instagram"
+                                        class="w-4 h-4 text-pink-500"></i> Instagram Post</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-4">
+                        <button type="submit"
+                            class="bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 text-white font-bold py-3 px-8 rounded-xl shadow-[0_0_15px_rgba(225,29,72,0.4)] transition-all flex items-center gap-2">
+                            <i data-lucide="send" class="w-5 h-5"></i> Publicar y Compartir
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Historial de Publicaciones (Demo) -->
+            <div class="mt-12 bg-slate-800/30 rounded-3xl p-6 border border-slate-700/50">
+                <h3 class="font-bold text-lg mb-4 text-slate-300">Últimas Publicaciones Enviadas</h3>
+                <div id="lista-publicaciones" class="space-y-4">
+                    <!-- Dinámico por JS -->
+                    <div class="text-slate-500 text-sm">No hay publicaciones recientes en esta sesión.</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Overlay y Toast de Notificaciones -->
+    <div id="toast-admin"
+        class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 bg-emerald-600 text-white px-6 py-4 rounded-xl shadow-[0_10px_30px_rgba(5,150,105,0.4)] z-50 flex items-center gap-3 font-medium pointer-events-none">
+        <i data-lucide="check-circle" class="w-6 h-6"></i>
+        <span id="toast-msg">Acción realizada con éxito</span>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
